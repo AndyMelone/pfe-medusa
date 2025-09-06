@@ -1,0 +1,50 @@
+{
+  "STORE": {
+    "marketplace": "marketplace"
+  },
+
+  "DATABASE_POSTGRES": {
+    "DATABASE_URL": "postgres://postgres:root@postgres:5432/marketplace",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "root",
+    "POSTGRES_DB": "marketplace",
+    "DATABASE_PORT": "5432"
+  },
+
+  "DATABASE_REDIS": {
+    "REDIS_URL": "redis://redis:6379",
+    "REDIS_PORT": "6379"
+  },
+
+  "MEDUSA": {
+    "MEDUSA_ADMIN_ONBOARDING_TYPE": "nextjs",
+    "STORE_CORS": "http://localhost:8000",
+    "ADMIN_CORS": "http://localhost:9000,http://marketplace.localhost,http://marketplace.admin.data354.com",
+    "AUTH_CORS": "http://localhost:9000,http://marketplace.localhost,http://marketplace.admin.data354.com",
+    "JWT_SECRET": "supersecret",
+    "COOKIE_SECRET": "supersecret",
+    "MEDUSA_ADMIN_ONBOARDING_NEXTJS_DIRECTORY": "e-commerce-storefront",
+    "NODE_ENV": "production",
+    "APP_PORT": "9000",
+    "ADMIN_EMAIL": "admin@medusajs.com",
+    "ADMIN_PASSWORD": "supersecret"
+  },
+
+  "TRAEFIK": {
+    "MEDUSA_APP": {
+      "MEDUSA_LOCAL_HOST": "marketplace.localhost",
+      "MEDUSA_PROD_HOST": "marketplace.admin.data354.com"
+    }
+  },
+
+  "PAYSTACK": {
+    "PAYSTACK_SECRET_KEY": ""
+  },
+
+  "META": {
+    "META_ACCESS_TOKEN": "",
+    "META_NUMBER_ID": "",
+    "META_TEMPLATE_ID": "",
+    "WEBHOOK_VERIFY_TOKEN": "supersecret"
+  }
+}

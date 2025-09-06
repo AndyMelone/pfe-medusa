@@ -1,0 +1,35 @@
+services:
+  e_commerce_medusa_backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    container_name: e_commerce_medusa_backend  
+    restart: always
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+      - NODE_ENV=${NODE_ENV:-development}
+      - JWT_SECRET=${JWT_SECRET}
+      - COOKIE_SECRET=${COOKIE_SECRET}
+      - STORE_CORS=${STORE_CORS}
+      - ADMIN_CORS=${ADMIN_CORS}
+      - AUTH_CORS=${AUTH_CORS}
+      - APP_PORT=${APP_PORT}
+      - PAYSTACK_SECRET_KEY=${PAYSTACK_SECRET_KEY}
+    networks:
+      - app-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.medusa-backend-local.rule=Host(`${MEDUSA_LOCAL_HOST}`)"
+      - "traefik.http.routers.medusa-backend-local.entrypoints=web"
+      - "traefik.http.routers.medusa-backend-prod.rule=Host(`${MEDUSA_PROD_HOST}`)"
+      - "traefik.http.routers.medusa-backend-prod.entrypoints=websecure"
+      - "traefik.http.routers.medusa-backend-prod.tls=true"
+      - "traefik.http.routers.medusa-backend-prod.tls.certresolver=letsencrypt"
+      - "traefik.http.services.medusa-backend.loadbalancer.server.port=${APP_PORT}"
+
+networks:
+  app-network:
+    external: true
